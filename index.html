@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CYBER 71 — Md Mozammel Hoque | Hacker Profile</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1:#03040a;
+      --bg-2:#071227;
+      --accent:#21ff6b;
+      --accent-2:#00e6ff;
+      --accent-3:#ff4d6d;
+      --muted:#7f9aa6;
+      --glass: rgba(255,255,255,0.03);
+      --card:#071227;
+      --radius:14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:"Share Tech Mono",monospace;background:
+      radial-gradient(800px 300px at 10% 15%, rgba(33,255,107,0.03), transparent 6%),
+      radial-gradient(600px 400px at 90% 85%, rgba(0,230,255,0.03), transparent 6%),
+      linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color:var(--accent);-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+
+    /* matrix rain */
+    canvas#matrix {
+      position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.15;
+      mix-blend-mode:screen;
+    }
+
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      position:relative; z-index:2;
+    }
+
+    .panel{
+      width:100%; max-width:1100px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass);
+      border-radius:var(--radius);
+      padding:28px;
+      display:grid; grid-template-columns:1fr 380px; gap:22px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 30px rgba(33,255,107,0.1);
+      position:relative; overflow:hidden;
+    }
+
+    /* subtle scan lines */
+    .panel::before{
+      content:''; position:absolute; inset:0; background:
+      linear-gradient(transparent 48%, rgba(0,0,0,0.04) 50%, transparent 52%);
+      background-size:100% 6px; mix-blend-mode:overlay; pointer-events:none;
+      animation: scan 6s linear infinite;
+      opacity:0.25;
+    }
+    @keyframes scan { from{transform:translateY(-6px)} to{transform:translateY(6px)} }
+
+    /* neon glow effect */
+    .panel::after{
+      content:''; position:absolute; inset:0; border-radius:var(--radius);
+      box-shadow: inset 0 0 30px rgba(33,255,107,0.05), 0 0 40px rgba(33,255,107,0.05);
+      pointer-events:none; z-index:-1;
+    }
+
+    /* left */
+    .left{padding:14px}
+    .tagline{font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:12px}
+    .hero{
+      font-family:Orbitron, sans-serif;
+      font-size:clamp(32px,6vw,56px);
+      line-height:1; position:relative; display:inline-block;
+      text-shadow: 0 0 10px rgba(33,255,107,0.5);
+    }
+
+    /* advanced glitch */
+    .hero .glitch{
+      position:relative; display:inline-block; color:var(--accent);
+    }
+    .hero .glitch::before,.hero .glitch::after{
+      content:attr(data-text); position:absolute; left:0; top:0; width:100%;
+      overflow:hidden; clip:rect(0,900px,0,0);
+    }
+    .hero .glitch::before{
+      color:var(--accent-2); transform:translate3d(-6px,-4px,0);
+      animation: gtop 2.4s infinite linear; opacity:0.9; mix-blend-mode:screen;
+      text-shadow: 2px 0 var(--accent-2);
+    }
+    .hero .glitch::after{
+      color:var(--accent-3); transform:translate3d(6px,4px,0);
+      animation: gbottom 2.1s infinite linear; opacity:0.7; mix-blend-mode:screen;
+      text-shadow: -2px 0 var(--accent-3);
+    }
+    @keyframes gtop {
+      0%{clip:rect(0,9999px,0,0)}10%{clip:rect(10px,9999px,60px,0)}20%{clip:rect(0,9999px,120px,0)}
+      30%{clip:rect(20px,9999px,40px,0)}40%{clip:rect(0,9999px,0,0)}50%{clip:rect(30px,9999px,90px,0)}
+      60%{clip:rect(0,9999px,0,0)}100%{clip:rect(0,9999px,0,0)}
+    }
+    @keyframes gbottom {
+      0%{clip:rect(0,9999px,0,0)}8%{clip:rect(60px,9999px,120px,0)}18%{clip:rect(10px,9999px,80px,0)}
+      28%{clip:rect(0,9999px,0,0)}38%{clip:rect(20px,9999px,70px,0)}48%{clip:rect(0,9999px,0,0)}100%{clip:rect(0,9999px,0,0)}
+    }
+
+    .sub{color:var(--muted); margin-top:8px; font-size:14px}
+    .type { margin-top:16px; color:#bfffd9; font-size:15px; border-right:2px solid rgba(191,255,217,0.18); padding-right:6px; display:inline-block; white-space:nowrap; overflow:hidden; width:0; animation: typing 6s steps(40,end) 1s forwards, blink .7s step-end infinite; }
+    @keyframes typing{ from{width:0} 100%{width:36ch} } @keyframes blink{50%{border-color:transparent}}
+
+    .desc{color:var(--muted); margin-top:18px; line-height:1.6; font-size:14px}
+
+    .actions{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      background:transparent; color:var(--accent); border:1px solid rgba(33,255,107,0.12); padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700; transition:all .18s;
+      position:relative; overflow:hidden;
+    }
+    .btn:hover{transform:translateY(-4px); box-shadow:0 20px 60px rgba(33,255,107,0.06), 0 0 15px rgba(33,255,107,0.2);}
+    .btn::after{
+      content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg, transparent, rgba(33,255,107,0.1), transparent);
+      transition:left 0.5s;
+    }
+    .btn:hover::after{left:100%}
+
+    /* right */
+    .right{padding:16px}
+    .card-inner{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:18px; border:1px solid rgba(255,255,255,0.03); position:relative;}
+    .card-inner::before{
+      content:''; position:absolute; top:0; left:0; right:0; height:1px;
+      background:linear-gradient(90deg, transparent, var(--accent), transparent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .meta{display:flex; gap:12px; align-items:center; margin-bottom:12px}
+    .avatar{width:64px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#05232a,#07214a); font-weight:700; font-family:Orbitron;color:#ccffd9; box-shadow:0 0 10px rgba(33,255,107,0.3);}
+    .info-row{display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed rgba(255,255,255,0.02)}
+    .label{color:var(--muted); font-size:13px}
+    .value{font-family:Orbitron, sans-serif; color:#d1ffd9}
+
+    /* terminal-like console at bottom */
+    .console{
+      margin-top:14px; background:rgba(0,0,0,0.45); padding:12px; border-radius:8px; font-size:13px; color:var(--muted); border:1px solid rgba(255,255,255,0.02);
+      min-height:64px; max-height:160px; overflow:auto; font-family:Share Tech Mono, monospace;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    }
+    .console .line{color:var(--muted); margin-bottom:6px}
+    .console .ok{color:var(--accent); font-weight:700}
+    .console .warn{color:var(--accent-2); font-weight:700}
+    .console .error{color:var(--accent-3); font-weight:700}
+
+    /* top-right floating controls */
+    .hud{position:absolute; right:18px; top:18px; display:flex; gap:8px; z-index:3}
+    .chip{background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01)); padding:8px 10px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); color:var(--muted); font-size:13px; box-shadow:0 0 5px rgba(33,255,107,0.1);}
+
+    /* status indicator */
+    .status{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent); margin-right:6px; box-shadow:0 0 8px var(--accent); animation: pulse 2s infinite;}
+    @keyframes pulse{0%{opacity:1}50%{opacity:0.5}100%{opacity:1}}
+
+    /* responsive */
+    @media (max-width:980px){
+      .panel{grid-template-columns:1fr; padding:18px}
+      .right{order:2}
+      .left{order:1}
+    }
+
+    /* small accessibility */
+    a{color:var(--accent-2)}
+
+    /* audio controls */
+    .audio-controls{position:fixed; bottom:20px; left:20px; z-index:10; display:flex; gap:10px;}
+    .audio-btn{background:rgba(0,0,0,0.7); color:var(--accent); border:1px solid rgba(33,255,107,0.3); padding:8px 12px; border-radius:8px; cursor:pointer; font-size:12px; transition:all 0.3s;}
+    .audio-btn:hover{background:rgba(33,255,107,0.1); box-shadow:0 0 10px rgba(33,255,107,0.3);}
+
+    /* hack effect overlay */
+    .hack-overlay{position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:100; display:none; align-items:center; justify-content:center; flex-direction:column;}
+    .hack-text{font-family:Orbitron, sans-serif; font-size:48px; color:var(--accent-3); text-shadow:0 0 10px var(--accent-3); margin-bottom:30px; animation: glitch 0.3s infinite;}
+    @keyframes glitch{0%{transform:translate(0)}20%{transform:translate(-2px,2px)}40%{transform:translate(-2px,-2px)}60%{transform:translate(2px,2px)}80%{transform:translate(2px,-2px)}100%{transform:translate(0)}}
+    .countdown{font-family:Share Tech Mono, monospace; font-size:24px; color:var(--accent);}
+  </style>
+</head>
+<body>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+
+  <div class="wrap" role="main">
+    <div class="panel" role="region" aria-label="Cyber 71 profile card">
+      <div class="left">
+        <div class="tagline">PROFILE — CYBER 71</div>
+
+        <div class="hero" aria-hidden="false">
+          <span class="glitch" data-text="CYBER 71">CYBER 71</span>
+        </div>
+
+        <div class="sub">aka <span style="color:var(--accent-2);font-weight:700">Md Mozammel Hoque — Rubel</span></div>
+
+        <div class="type" id="type"></div>
+
+        <p class="desc">আমি Rubel। Frontend, automation ও সিকিউরিটি-মনস্ক কাজ করি। এখানে আমার সামান্য প্রোফাইল ও ডেমো—সব সিম্পল, কিন্তু শক্ত।</p>
+
+        <div class="actions" aria-hidden="false">
+          <button id="simulate" class="btn" title="Big visual takeover">Simulate Takeover</button>
+          <button id="playSound" class="btn" title="Play subtle background tone">Play Sound</button>
+          <button id="copyEmail" class="btn" title="Copy email to clipboard">Copy Email</button>
+          <a class="btn" href="#" id="download" download="cyber-71-profile.html" title="Download HTML">Download</a>
+          <button id="hackEffect" class="btn" title="Full screen hack effect">Hack Mode</button>
+        </div>
+
+        <div style="margin-top:14px" class="tagline">STATUS — <span class="status"></span><span style="color:var(--accent-2);font-weight:700">ACTIVE</span></div>
+      </div>
+
+      <div class="right">
+        <div class="card-inner" role="complementary" aria-label="info panel">
+          <div class="meta">
+            <div class="avatar" aria-hidden="true">71</div>
+            <div>
+              <div style="font-family:Orbitron;font-weight:700;color:#ccffd9">Md Mozammel Hoque</div>
+              <div style="color:var(--muted);font-size:13px">Rubel • UAE / Bangladesh</div>
+            </div>
+          </div>
+
+          <div class="info-row"><div class="label">Role</div><div class="value">Frontend / Automation</div></div>
+          <div class="info-row"><div class="label">Skills</div><div class="value">HTML • CSS • JS • SQL • Excel</div></div>
+          <div class="info-row"><div class="label">Experience</div><div class="value">Fresher • Projects</div></div>
+          <div class="info-row"><div class="label">Contact</div><div class="value" id="emailVal">mdmhrubel1999@gmail.com</div></div>
+
+          <div class="console" id="console" aria-live="polite" aria-atomic="false">
+            <div class="line">[SYSTEM] Booting secure profile...</div>
+            <div class="line ok">[OK] Integrity checks passed</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud" aria-hidden="false">
+        <div class="chip">GH Pages</div>
+        <div class="chip">Cyber 71</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Controls -->
+  <div class="audio-controls">
+    <button id="toggleMusic" class="audio-btn">Toggle Music</button>
+    <button id="stopMusic" class="audio-btn">Stop Music</button>
+  </div>
+
+  <!-- Hack Effect Overlay -->
+  <div class="hack-overlay" id="hackOverlay">
+    <div class="hack-text">SYSTEM BREACH DETECTED</div>
+    <div class="countdown" id="countdown">5</div>
+  </div>
+
+  <script>
+    /* -------------------------
+       Matrix rain background
+       ------------------------- */
+    (function(){
+      const c = document.getElementById('matrix');
+      const ctx = c.getContext('2d');
+      let w = c.width = innerWidth;
+      let h = c.height = innerHeight;
+      const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
+      const cols = Math.floor(w / 14);
+      const ypos = Array(cols).fill(0);
+      const charColors = ['#21ff6b', '#00e6ff', '#7f9aa6', '#bfffd9'];
+      
+      function matrixLoop(){
+        ctx.fillStyle = 'rgba(0,0,0,0.06)';
+        ctx.fillRect(0,0,w,h);
+        ctx.font = '13px Share Tech Mono, monospace';
+        for(let i=0;i<ypos.length;i++){
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          const x = i*14;
+          const colorIndex = Math.floor(Math.random() * charColors.length);
+          ctx.fillStyle = charColors[colorIndex];
+          ctx.fillText(text, x, ypos[i]);
+          if(ypos[i] > h + Math.random()*10000) ypos[i] = 0;
+          else ypos[i] += 14 + Math.random()*10;
+        }
+        requestAnimationFrame(matrixLoop);
+      }
+      matrixLoop();
+      addEventListener('resize', () => { w=c.width=innerWidth; h=c.height=innerHeight; });
+    })();
+
+    /* -------------------------
+       Typing animation (phrases)
+       ------------------------- */
+    (function(){
+      const phrases = [
+        "Frontend Developer.",
+        "Automation & Data Enthusiast.",
+        "Affiliate Marketer.",
+        "Learning Advanced SQL & Power BI.",
+        "Building safe, local demos."
+      ];
+      const el = document.getElementById('type');
+      let pi = 0, ci = 0, forward = true;
+      function loop(){
+        const cur = phrases[pi];
+        if(forward){
+          ci++;
+          el.textContent = cur.slice(0,ci);
+          if(ci >= cur.length){ forward = false; setTimeout(loop, 900); }
+          else setTimeout(loop, 50);
+        } else {
+          ci--;
+          el.textContent = cur.slice(0,ci);
+          if(ci <= 0){ forward = true; pi = (pi+1)%phrases.length; setTimeout(loop, 300); }
+          else setTimeout(loop, 30);
+        }
+      }
+      setTimeout(loop, 500);
+    })();
+
+    /* -------------------------
+       Console log helper
+       ------------------------- */
+    function addConsoleLine(text, cls){
+      const c = document.getElementById('console');
+      const d = document.createElement('div');
+      d.className = 'line' + (cls? ' ' + cls : '');
+      d.textContent = text;
+      c.appendChild(d);
+      c.scrollTop = c.scrollHeight;
+    }
+
+    /* -------------------------
+       Simulate takeover (dramatic UI)
+       ------------------------- */
+    document.getElementById('simulate').addEventListener('click', () => {
+      addConsoleLine('[ALERT] Simulation initiated...', 'ok');
+      const g = document.querySelector('.glitch');
+      const old = g.textContent;
+      g.textContent = '↯ TAKEDOWN ↯';
+      g.setAttribute('data-text', '↯ TAKEDOWN ↯');
+      // flash
+      document.documentElement.style.transition = 'filter .25s ease';
+      document.documentElement.style.filter = 'brightness(1.4) saturate(1.3)';
+      setTimeout(()=> {
+        g.textContent = old;
+        g.setAttribute('data-text', old);
+        document.documentElement.style.filter = '';
+        addConsoleLine('[OK] Recovered display state', 'ok');
+      }, 4000);
+    });
+
+    /* -------------------------
+       Copy email
+       ------------------------- */
+    document.getElementById('copyEmail').addEventListener('click', async () => {
+      const v = document.getElementById('emailVal').textContent;
+      try{
+        await navigator.clipboard.writeText(v);
+        addConsoleLine('[OK] Email copied to clipboard', 'ok');
+      }catch(e){
+        addConsoleLine('[ERR] Copy failed — show email manually: ' + v);
+        alert('Copy failed — email: ' + v);
+      }
+    });
+
+    /* -------------------------
+       Download current HTML snapshot
+       ------------------------- */
+    document.getElementById('download').addEventListener('click', (e) => {
+      // generate minimal snapshot (inline styles intentionally simple)
+      const html = document.documentElement.outerHTML;
+      const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      e.currentTarget.href = url;
+      setTimeout(()=> URL.revokeObjectURL(url), 2000);
+    });
+
+    /* -------------------------
+       Play subtle background tone using WebAudio
+       ------------------------- */
+    let audioCtx = null;
+    document.getElementById('playSound').addEventListener('click', () => {
+      if(!audioCtx){
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(110, audioCtx.currentTime);
+        g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start();
+        // gentle fade in & out pattern
+        g.gain.exponentialRampToValueAtTime(0.02, audioCtx.currentTime + 0.6);
+        setTimeout(()=> {
+          g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.8);
+          setTimeout(()=> { o.stop(); audioCtx.close(); audioCtx = null; addConsoleLine('[OK] Tone finished', 'ok'); }, 900);
+        }, 800);
+        addConsoleLine('[OK] Tone played', 'ok');
+      } else {
+        addConsoleLine('[INFO] Tone already playing', 'ok');
+      }
+    });
+
+    /* -------------------------
+       Hacker Music
+       ------------------------- */
+    let audio = null;
+    let isPlaying = false;
+    
+    // Create hacker-style music using Web Audio API
+    function createHackerMusic() {
+      if (!audio) {
+        audio = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Create multiple oscillators for a richer sound
+        const osc1 = audio.createOscillator();
+        const osc2 = audio.createOscillator();
+        const osc3 = audio.createOscillator();
+        
+        const gain1 = audio.createGain();
+        const gain2 = audio.createGain();
+        const gain3 = audio.createGain();
+        
+        const filter = audio.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 800;
+        
+        // Set oscillator types and frequencies
+        osc1.type = 'sawtooth';
+        osc1.frequency.value = 110;
+        
+        osc2.type = 'square';
+        osc2.frequency.value = 220;
+        
+        osc3.type = 'triangle';
+        osc3.frequency.value = 55;
+        
+        // Connect oscillators to gains
+        osc1.connect(gain1);
+        osc2.connect(gain2);
+        osc3.connect(gain3);
+        
+        // Connect gains to filter
+        gain1.connect(filter);
+        gain2.connect(filter);
+        gain3.connect(filter);
+        
+        // Connect filter to output
+        filter.connect(audio.destination);
+        
+        // Set initial gain values
+        gain1.gain.value = 0.1;
+        gain2.gain.value = 0.05;
+        gain3.gain.value = 0.03;
+        
+        // Start oscillators
+        osc1.start();
+        osc2.start();
+        osc3.start();
+        
+        // Create a simple pattern by modulating frequencies
+        let time = audio.currentTime;
+        const pattern = [110, 130, 165, 220, 165, 130];
+        let patternIndex = 0;
+        
+        function playPattern() {
+          if (!isPlaying) return;
+          
+          osc1.frequency.setValueAtTime(pattern[patternIndex], time);
+          osc2.frequency.setValueAtTime(pattern[patternIndex] * 2, time);
+          osc3.frequency.setValueAtTime(pattern[patternIndex] / 2, time);
+          
+          patternIndex = (patternIndex + 1) % pattern.length;
+          time += 0.3;
+          
+          setTimeout(playPattern, 300);
+        }
+        
+        playPattern();
+        
+        addConsoleLine('[MUSIC] Hacker soundtrack activated', 'warn');
+      }
+    }
+    
+    function toggleMusic() {
+      if (!isPlaying) {
+        createHackerMusic();
+        isPlaying = true;
+        addConsoleLine('[MUSIC] Background music started', 'ok');
+      } else {
+        if (audio) {
+          audio.close();
+          audio = null;
+        }
+        isPlaying = false;
+        addConsoleLine('[MUSIC] Background music stopped', 'ok');
+      }
+    }
+    
+    function stopMusic() {
+      if (audio) {
+        audio.close();
+        audio = null;
+      }
+      isPlaying = false;
+      addConsoleLine('[MUSIC] Background music stopped', 'ok');
+    }
+    
+    document.getElementById('toggleMusic').addEventListener('click', toggleMusic);
+    document.getElementById('stopMusic').addEventListener('click', stopMusic);
+
+    /* -------------------------
+       Hack Effect
+       ------------------------- */
+    document.getElementById('hackEffect').addEventListener('click', () => {
+      const overlay = document.getElementById('hackOverlay');
+      const countdown = document.getElementById('countdown');
+      
+      // Show overlay
+      overlay.style.display = 'flex';
+      addConsoleLine('[ALERT] HACK MODE ACTIVATED', 'error');
+      
+      // Countdown from 5
+      let count = 5;
+      const countInterval = setInterval(() => {
+        countdown.textContent = count;
+        count--;
+        if (count < 0) {
+          clearInterval(countInterval);
+          overlay.style.display = 'none';
+          addConsoleLine('[OK] Hack simulation complete', 'ok');
+        }
+      }, 1000);
+    });
+
+    /* -------------------------
+       Accessibility & final touches
+       ------------------------- */
+    // ensure glitch data-text set
+    document.querySelectorAll('.glitch').forEach(el=>{
+      if(!el.getAttribute('data-text')) el.setAttribute('data-text', el.textContent);
+    });
+
+    // announce ready
+    window.addEventListener('load', () => {
+      addConsoleLine('[SYSTEM] Profile ready — GitHub Pages live URL: /MDMH or your repo path', 'ok');
+      addConsoleLine('[INFO] Try the new Hack Mode for full immersion', 'warn');
+    });
+  </script>
+</body>
+</html>
